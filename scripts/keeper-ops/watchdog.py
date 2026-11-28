@@ -262,12 +262,21 @@ def main():
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
             stream.write(summary)
+    action = None
     if args.report_issue:
         repository = os.environ["GITHUB_REPOSITORY"]
         run_url = f"https://github.com/{repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-        print("incident:", sync_issue(report, repository, github_request, run_url))
+        action = sync_issue(report, repository, github_request, run_url)
+        print("incident:", action)
+        if not report["healthy"] and action == "unchanged":
+            note = "\nExisting unresolved incident is unchanged. Keeper is still unhealthy; no repeat failure notification.\n"
+            with (args.output / "summary.md").open("a") as stream:
+                stream.write(note)
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+                    stream.write(note)
     print(json.dumps({"healthy": report["healthy"], "findings": report["findings"], "facts": report["facts"]}, indent=2))
-    return 0 if report["healthy"] else 1
+    return 0 if report["healthy"] or action == "unchanged" else 1
 
 
 if __name__ == "__main__":
