@@ -1,8 +1,14 @@
 from datetime import datetime, timedelta, timezone
 import unittest
 import json
+from contextlib import ExitStack, redirect_stdout
+from copy import deepcopy
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from watchdog import TITLE, TARGETS, evaluate, incident, parse_watch_page, sync_issue
+from watchdog import TITLE, TARGETS, evaluate, incident, main, parse_watch_page, sync_issue
 
 NOW = datetime(2026, 11, 12, 18, tzinfo=timezone.utc)
 RUN = "https://github.com/Dgardenhire/bot-cabinet/actions/runs/123"
@@ -209,6 +215,72 @@ class IssueTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sync_issue(self.report, repository, self.request, run)
         self.assertEqual(self.calls, [])
+
+
+class NotificationTests(unittest.TestCase):
+    def setUp(self):
+        payloads, seed, endpoints = fixture()
+        self.report = evaluate(payloads, seed, endpoints, NOW)
+        self.report.update(healthy=False, findings=["keeper-publication-stale"])
+        self.opened = []
+        self.writes = []
+
+    def request(self, method, path, data=None):
+        if method == "GET":
+            return deepcopy(self.opened)
+        self.writes.append(method)
+        if method == "POST":
+            self.opened = [{"number": 1, **data}]
+        elif data.get("state") == "closed":
+            self.opened = []
+        else:
+            self.opened[0].update(data)
+        return {}
+
+    def run_monitor(self, publish=True, request=None):
+        with TemporaryDirectory(prefix="cabinet-watchdog-test-") as directory, ExitStack() as stack:
+            output = Path(directory) / "report"
+            summary = Path(directory) / "github-summary.md"
+            argv = ["watchdog", "--output", str(output)] + (["--report-issue"] if publish else [])
+            stack.enter_context(patch("sys.argv", argv))
+            stack.enter_context(patch.dict("os.environ", {
+                "GITHUB_REPOSITORY": "Dgardenhire/bot-cabinet", "GITHUB_RUN_ID": "123",
+                "GITHUB_STEP_SUMMARY": str(summary)}))
+            stack.enter_context(patch("watchdog.fetch", side_effect=lambda target: (target[0], {"status": 200}, None)))
+            stack.enter_context(patch("watchdog.evaluate", return_value=deepcopy(self.report)))
+            stack.enter_context(patch("watchdog.github_request", side_effect=request or self.request))
+            stack.enter_context(redirect_stdout(StringIO()))
+            code = main()
+            return code, json.loads((output / "report.json").read_text()), summary.read_text()
+
+    def test_incident_lifecycle_alerts_changes_but_keeps_known_failure_visible(self):
+        self.assertEqual(self.run_monitor()[0], 1)  # New incident.
+        code, report, summary = self.run_monitor()
+        self.assertEqual(code, 0)
+        self.assertFalse(report["healthy"])
+        self.assertIn("keeper-publication-stale", report["findings"])
+        self.assertIn("Keeper is still unhealthy", summary)
+        self.assertEqual(self.writes, ["POST"])
+        self.report["findings"].append("endpoint-unavailable:home")
+        self.assertEqual(self.run_monitor()[0], 1)  # Changed incident.
+        self.assertEqual(self.run_monitor()[0], 0)
+        self.report.update(healthy=True, findings=[])
+        self.assertEqual(self.run_monitor()[0], 0)
+        self.assertEqual(self.opened, [])
+        self.report.update(healthy=False, findings=["keeper-publication-stale"])
+        self.assertEqual(self.run_monitor()[0], 1)  # Recurrence alerts again.
+        self.assertEqual(self.writes, ["POST", "PATCH", "PATCH", "POST"])
+
+    def test_unsynced_unhealthy_check_still_fails(self):
+        self.assertEqual(self.run_monitor(publish=False)[0], 1)
+        self.assertEqual(self.writes, [])
+
+    def test_issue_api_failure_is_not_silenced_after_known_incident(self):
+        self.run_monitor()
+        def unavailable(*args):
+            raise OSError("GitHub unavailable")
+        with self.assertRaises(OSError):
+            self.run_monitor(request=unavailable)
 
 
 if __name__ == "__main__":
