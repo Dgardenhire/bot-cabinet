@@ -889,12 +889,12 @@ Do not create the routine, connect accounts or print yet.`,
       "Begin scheduled work with manual tests, clear approval points, and a record of every result.",
     audience: "Automation builders",
     readTime: "6 min",
-    updated: "2026-08-25",
+    updated: "2026-11-29",
     sections: [
       {
         heading: "Frequent schedules repeat useful actions and mistakes",
         paragraphs: [
-          "A task that runs every fifteen minutes runs up to 96 times in a day. That can multiply model use, notifications, file changes, and mistakes. Begin on demand. Try a daily schedule after several successful manual runs. Increase the frequency only after the results remain consistent.",
+          "A task that runs every fifteen minutes runs up to 96 times in a day. That can multiply model use, notifications, file changes, and mistakes. Begin on demand. Try a daily schedule after several successful manual runs. Increase the frequency only after the results remain consistent. Save a read-only check as check.sh in the active Hermes profile's scripts folder. From that folder, run bash ./check.sh and inspect the output. After several successful manual runs, schedule it with hermes cron create \"every 1d\" --no-agent --script check.sh --deliver local. Hermes runs the script without calling a model.",
         ],
       },
       {
