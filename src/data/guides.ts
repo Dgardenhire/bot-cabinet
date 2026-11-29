@@ -798,7 +798,7 @@ Do not create the routine, connect accounts or print yet.`,
       "Use the documented terminal command, review the installation prompt, and begin with a small test.",
     audience: "Ready to try one",
     readTime: "7 min",
-    updated: "2026-08-25",
+    updated: "2026-11-29",
     sections: [
       {
         heading: "Before the command",
@@ -812,7 +812,7 @@ Do not create the routine, connect accounts or print yet.`,
       {
         heading: "What the install command does",
         paragraphs: [
-          "Hermes uses a Git repository as the source for an installable profile package. Open a terminal and replace the example owner and repository below with the exact source shown on a listing.",
+          "Hermes uses a Git repository as the source for an installable profile package. Open a terminal and replace the example owner and repository below with the exact source shown on a listing. The --alias option creates a command named for the installed profile. After installation, run that command with chat. For a profile named research-bot, run research-bot chat.",
         ],
         code: "hermes profile install github.com/OWNER/REPOSITORY --alias",
         note: "The installer shows distribution.yaml, checks the names of required credentials, and asks for confirmation. Leave out --yes during a first installation so you can read and approve the prompt.",
