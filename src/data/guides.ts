@@ -40,21 +40,21 @@ export function guideSectionId(heading: string) {
 export const GUIDES: Guide[] = [
   {
     slug: "gemini-skills-and-tasks",
-    title: "Gems become skills on November 17",
-    summary: "Save your Gems before Google turns them into skills, check each one after the switch, and add a Bot to Gemini for chats and Task mode (formerly Spark).",
+    title: "Gemini Gems are read-only. Save your files by December 17",
+    summary: "If you use a personal Google account and are 18 or older, check your converted skills and save missing files before December 17. Then add a Bot to Gemini.",
     audience: "Anyone using Gemini with a personal Google account",
     readTime: "8 min",
-    updated: "2026-10-28",
+    updated: "2026-11-28",
     coverImage: "/atelier/victorian-library-guides-v1.png",
     sections: [
       {
-        heading: "What changes and when",
+        heading: "Which accounts are affected",
         paragraphs: [
           "Google is replacing Gems with skills in the Gemini app. A skill is a saved set of instructions, with optional files, that Gemini can use in any chat or task. The dates depend on your account:",
         ],
         bullets: [
-          "Personal accounts, 18 and over: on November 17, 2026, your Gems become read-only and Google turns them into skills. You can still open your Gems, but you can't use or edit them or make new ones. On December 17, 2026, Google removes Gems, along with any files that did not carry over.",
-          "Gems from Google Labs, the AI mini-apps listed under Gems made by Labs and My Gems from Labs, turn off on November 17, 2026, and Google won't turn them into skills automatically. Before then, copy the prompts of any you made. Google keeps their workflow files in your Google Drive, under My Drive > Opal.",
+          "For personal accounts age 18 and over, Gems became read-only on November 17, 2026. You can still open them to check instructions and files, but you can no longer run, edit, or create a Gem. Google removes them from Gemini on December 17, 2026.",
+          "The Opal mini-apps under Gems made by Labs and My Gems from Labs stopped running on November 17. Google kept the workflow files in My Drive > Opal. Open one in a plain-text editor to recover its prompts and rebuild the parts you need as a skill.",
           "Personal accounts, under 18: Google will move Gems to skills later and has not set a date.",
           "Work and school accounts keep Gems longer. Google lists March 2027 for business, enterprise and nonprofit accounts and June 2027 for education accounts.",
         ],
@@ -64,17 +64,17 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        heading: "Save your Gems before November 17",
+        heading: "Recover files before December 17",
         paragraphs: [
-          "Google converts your Gems for you, along with any files that skills support. A skill holds up to 100 MB of files, and Google removes the largest files first to fit. It leaves out audio, video, GitHub files, older Office files (.doc, .xls, .ppt) and archives such as .zip. Skills also reject newer Office files (.docx, .xlsx, .pptx) when you upload them and can't use Google Drive files yet, so download those as well.",
+          "Google carries supported files into the new skill. The total limit is 100 MB, and Google drops the largest files first if it needs room. Check for audio, video, GitHub files, legacy Office files (.doc, .xls, .ppt), and archives such as .zip. These do not transfer.",
           "Most of the built-in tools Gems can use don't work with skills yet, including Create video, Create music, Canvas, Deep research and Guided learning.",
-          "Before November 17, while you can still edit, save a copy of every Gem you rely on, including Gems other people shared with you:",
+          "Start with the Gems you still rely on. Save anything missing from the corresponding skill while the old Gem is available.",
         ],
         bullets: [
-          "On a computer, go to gemini.google.com. Open the sidebar and click Gems (click More first if you don't see it), then click Edit next to the Gem.",
+          "On a computer, open the old Gem and its new skill side by side. Compare the instructions and file lists.",
           "Copy the Gem's name, description and instructions into a document.",
-          "If someone shared a Gem with you, you may not see Edit. Open the Gem, view its instructions and files, and copy them.",
-          "Under Knowledge, click each file, then click Download.",
+          "For a Gem someone shared with you, look under All on the Skills page. Google puts converted shared Gems there as inactive and prompts you to review and accept them.",
+          "Download any missing files you can still access in the old Gem.",
           "For a second copy, use Google Takeout: click Deselect all, check Gemini and export. Google says this saves your Gems data but doesn't say whether it includes a Gem's files, and an export can take a few hours to a few days.",
         ],
         note: "If you miss a file, download it from the Gem before December 17. After that, Google removes Gems and their files.",
@@ -84,17 +84,17 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        heading: "Move a Gem yourself before November 17",
+        heading: "Rebuild a Gem as a skill",
         paragraphs: [
-          "To use a Gem as a skill now, recreate it on a computer. The Gem stays where it is.",
+          "If an important Gem is missing from Skills, or you want a separate version, use the instructions and files you saved to build a skill on a computer.",
         ],
         bullets: [
-          "Keep the Gem's Edit page open. In a new tab, go to gemini.google.com and click Customize > Skills (click More first if you don't see Customize).",
+          "Open the old Gem or your saved copy. In a new tab, go to gemini.google.com and click Customize > Skills (click More first if you do not see Customize).",
           "Click Create > Create manually. Paste the Gem's name, description and instructions, and click Create.",
           "To add the Gem's files, click More options next to the new skill, then Download. Open the .zip it saves and move the SKILL.md inside into a new folder with the Gem's files.",
-          "Name the folder exactly as the Skills page shows the skill: lowercase, with hyphens between words, such as writing-coach. Keep it under 100 MB, save .docx, .xlsx and .pptx files as PDF first, and leave out hidden files such as .DS_Store, which can make an upload fail.",
+          "Name the folder as Gemini lists the skill, with lowercase words joined by hyphens. Keep the files within 100 MB in total. Google now lists .docx, .xlsx and .pptx as supported uploads. Leave out hidden files such as .DS_Store if the upload fails.",
           "Click More options > Replace skill, click folder, choose your folder, then click Upload and Upload again.",
-          "After November 17, Google may convert the original Gem as well. If you find two copies, delete one.",
+          "If two versions appear, compare their instructions and files before deciding which one to use.",
         ],
         sources: [
           { label: "Google Help: About the transition from Gems to skills", href: "https://support.google.com/gemini/answer/18560919?hl=en" },
@@ -104,7 +104,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Add a Bot to Gemini",
         paragraphs: [
-          "Each Bot's Agent Skill is one SKILL.md file that meets Google's upload rules as it is. Skills work on every Gemini plan. You need to be 18 or over, with Keep Activity turned on. Upload the file at gemini.google.com in a browser on any computer, or in the Gemini app for Mac. The phone apps can use skills but can't upload them yet.",
+          "Each Bot's Agent Skill is a single SKILL.md file. Google lists age 18 and sign-in as requirements. Skills can run with Keep Activity off, though features that depend on it, such as Connected Apps, will be unavailable. Upload on the web or in Gemini for Mac.",
         ],
         bullets: [
           "Pick a Bot in the Cabinet (Scout is a simple first one). On its page, open Download files for another app. Click Download the Agent Skill, then Download Markdown to get the Bot Pack.",
@@ -150,9 +150,9 @@ Material: [paste the text, links or files the task asks for]`,
         ],
       },
       {
-        heading: "Check each skill after November 17",
+        heading: "Check the skills Google created",
         paragraphs: [
-          "After November 17, click Customize > Skills and go through your converted Gems one at a time:",
+          "Open Customize > Skills and go through your converted Gems one at a time.",
         ],
         bullets: [
           "Compare the description and instructions with the copy you saved.",
@@ -167,13 +167,13 @@ Material: [paste the text, links or files the task asks for]`,
         ],
       },
       {
-        heading: "Limits as of October 28, 2026",
+        heading: "Sharing, files and account limits",
         bullets: [
-          "Sharing: Google says that in the coming weeks you'll be able to share skills and add Google Drive files and Gemini Notebook notebooks to them. Until then, each person uploads their own copy.",
+          "Owners and editors can share a skill from the Gemini web app. Share access to its files separately. Google says a skill with a notebook attached cannot be shared yet, and sharing permissions for converted Gems carry over.",
           "Work and school accounts: Google is still rolling skills out to these accounts, and Task mode is for personal accounts only.",
-          "Upload rules: plain-text files, PDFs and images, up to 100 MB in all, and no scripts that reach the internet. Bot Cabinet's skills are plain text with no scripts.",
+          "Google documents support for Drive files, Photos and notebooks in the skill editor. Drive files and notebooks stay linked and are left out of the downloaded skill ZIP. Check the current list of supported uploads before adding files.",
         ],
-        note: "Bot Cabinet has not yet uploaded a Bot to Gemini or run one there. These steps follow Google's help pages as of October 28, 2026. Run the first task before you rely on a Bot.",
+        note: "Bot Cabinet has not yet uploaded a Bot to Gemini or run one there. Check the skill with a first task you can verify before you rely on it.",
         sources: [
           { label: "Google Help: About the transition from Gems to skills", href: "https://support.google.com/gemini/answer/18560919?hl=en" },
           { label: "Google Help: Create and manage skills", href: "https://support.google.com/gemini/answer/17094296?hl=en" },
