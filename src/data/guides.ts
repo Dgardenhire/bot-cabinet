@@ -234,7 +234,7 @@ Material: [paste the text, links or files the task asks for]`,
     summary: "Set up a Bot in ChatGPT, Claude or another app. Copy its instructions, connect the accounts it needs, and try its first task.",
     audience: "Anyone choosing where to run a Bot",
     readTime: "7 min",
-    updated: "2026-10-27",
+    updated: "2026-11-30",
     coverImage: "/atelier/victorian-library-guides-v1.png",
     sections: [
       {
@@ -261,7 +261,7 @@ Material: [paste the text, links or files the task asks for]`,
       {
         heading: "ChatGPT Business, Enterprise or Edu: build a Workspace Agent",
         paragraphs: [
-          "For a continuing work role, use a ChatGPT Workspace Agent. Give it the Bot Pack's job and limits, add the Agent Skill, then add only the files and apps needed for that job. Choose whether each connection belongs to the person running the agent or to a shared service account.",
+          "For a continuing work role, use a ChatGPT Workspace Agent. Give it the Bot Pack's job and limits, add the Agent Skill, then add only the files and apps needed for that job. Choose whether each connection belongs to the person running the agent or to a shared service account. Organizations must ensure that any clinical workflows involving protected health information are covered by a signed business associate agreement (BAA) with OpenAI.",
           "Leave write actions on Ask by default. Add narrower action limits for sending, editing, posting or deleting. Run the Bot Pack's first test privately before sharing the agent or adding a schedule. ChatGPT Work can handle a long one-time task, but a reusable company role belongs in a Workspace Agent or Skill.",
         ],
         bullets: [
