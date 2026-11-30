@@ -489,7 +489,7 @@ RECORD: [input, output, sources, date, version and problems]`,
     summary: "Turn your calendar, selected messages and interests into a short morning paper. Use the original Grok Bot or try the idea with another AI service.",
     audience: "A useful daily routine",
     readTime: "8 min",
-    updated: "2026-09-20",
+    updated: "2026-11-29",
     coverImage: "/atelier/victorian-library-guides-v1.png",
     sections: [
       {
@@ -559,7 +559,7 @@ SOURCE MATERIAL:
       {
         heading: "Muse or Instinct: check your account's features",
         paragraphs: [
-          "Meta says Muse can use connected apps and work in the background. Instinct describes an assistant you can text or call. Neither company has shown that every account and device can complete this whole newspaper-and-printing job. Start with the same sample instructions in the service you already use.",
+          "Meta says Muse can use connected apps and work in the background. Instinct describes an assistant you can text or call. Neither company has shown that every account and device can complete this whole newspaper-and-printing job. Start with the same sample instructions in the service you already use. Note that Instinct is currently accessible via text or phone call, rather than a dedicated application interface.",
           "After you get a useful sample, ask the questions below. Check the choices shown in your own account before you connect anything. If the service can send a daily message but cannot make or print a file, it is only doing part of the job. You can print the file yourself, but that is not automatic printing.",
         ],
         code: `Can you implement this approved morning edition in my current account?
