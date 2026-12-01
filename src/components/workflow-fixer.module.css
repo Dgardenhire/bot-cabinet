@@ -130,3 +130,8 @@ legend.instruction { margin-bottom: .8rem; }
 
 /* Disabled buttons must look disabled; the site buttons stay full strength otherwise. */
 .panel :global(.button):disabled { opacity: .38; cursor: not-allowed; transform: none; }
+
+/* One quiet line pointing teams to paid help; no box, no button. */
+.teamLine { margin: 0; padding: 1rem 0 0; border-top: 1px solid var(--line-soft); color: var(--paper); font-size: .95rem; max-width: 70ch; }
+.teamLine a { color: var(--brass-bright); text-decoration: underline; text-underline-offset: .2em; }
+.teamLine a:hover { color: var(--ivory); }
