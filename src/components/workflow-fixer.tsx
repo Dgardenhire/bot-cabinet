@@ -511,6 +511,14 @@ export function WorkflowFixer() {
               </div>
             ) : null}
 
+            <p className={styles.teamLine}>
+              Want this done across your whole team?{" "}
+              <a href="https://linchpin.studio/ai-lab" target="_blank" rel="noopener">
+                LINCHPIN&apos;s AI Innovation Lab
+              </a>{" "}
+              maps and fixes workflows like this one with organizations.
+            </p>
+
             {ranked.length > 1 ? (
               <div className={styles.others}>
                 <p className={styles.sectionLabel}>The rest of your list</p>
