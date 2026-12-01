@@ -108,3 +108,14 @@ describe("workflow fixer", () => {
     expect(coerceWorkflowMap(EXAMPLE_WORKFLOW)).toEqual(EXAMPLE_WORKFLOW);
   });
 });
+
+describe("steps without minutes", () => {
+  it("start blank and still read cleanly", () => {
+    expect(newStep("x", "a").minutes).toBe(0);
+    const map = { ...EXAMPLE_WORKFLOW, steps: EXAMPLE_WORKFLOW.steps.map((s) => (s.id === "ex3" ? { ...s, minutes: 0 } : s)) };
+    const statement = problemStatement(map);
+    expect(statement).toContain('I spend time every week on "Write the update email for each client"');
+    expect(statement).not.toMatch(/0 minutes|0 hours/);
+    expect(firstPrompt(map)).toContain("It happens every week.");
+  });
+});

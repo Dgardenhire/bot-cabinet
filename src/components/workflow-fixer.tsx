@@ -45,6 +45,9 @@ const STAGES = [
 
 type StageId = (typeof STAGES)[number]["id"];
 
+// The reasons most steps turn out to have; the rest sit behind "More reasons".
+const COMMON_SNAGS = new Set<Snag>(["copying", "hunting", "writing", "checking", "waiting"]);
+
 function starterMap(): WorkflowMap {
   return { ...EMPTY_WORKFLOW, steps: [newStep(), newStep(), newStep()] };
 }
@@ -61,6 +64,10 @@ export function WorkflowFixer() {
   const [aiBusy, setAiBusy] = useState<"map" | "diagnose" | null>(null);
   const [aiMessage, setAiMessage] = useState("");
   const [handoffMessage, setHandoffMessage] = useState("");
+  // The step form stays tucked away until the reader asks for it or a map exists.
+  const [manual, setManual] = useState(false);
+  // Steps whose full list of slow-down reasons is open.
+  const [moreSnags, setMoreSnags] = useState<Set<string>>(() => new Set());
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -152,6 +159,8 @@ export function WorkflowFixer() {
     if (filledSteps.length && !window.confirm("Clear this workflow and start a new one?")) return;
     setMap(starterMap());
     setDescription("");
+    setManual(false);
+    setMoreSnags(new Set());
     setStage("map");
     setAiMessage("");
   }
@@ -212,6 +221,24 @@ export function WorkflowFixer() {
   const current = STAGES[stageIndex];
   const canLeaveMap = filledSteps.length >= 2;
   const canLeaveFriction = ranked.length >= 1;
+  const showForm = manual || filledSteps.length > 0;
+  const missingMinutes = filledSteps.filter((step) => !step.minutes).length;
+  const meterText = !showForm
+    ? "Describe it above, or fill in the steps yourself"
+    : filledSteps.length < 2
+      ? "Add at least two steps"
+      : missingMinutes
+        ? `${filledSteps.length} steps. Add minutes to ${missingMinutes === 1 ? "one step" : `${missingMinutes} steps`} to see where the hours go`
+        : `${filledSteps.length} steps, about ${formatHours(totalHours(filledSteps))} a month`;
+
+  function toggleMoreSnags(id: string) {
+    setMoreSnags((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   return (
     <section className={`${styles.tool} shell`} aria-labelledby="workflow-stage-title">
@@ -262,26 +289,31 @@ export function WorkflowFixer() {
                 onChange={(event) => setDescription(event.target.value)}
               />
               <div className={styles.row}>
-                <button type="button" className="button button-secondary" disabled={aiBusy !== null || description.trim().length < 10} onClick={aiMap}>
+                <button type="button" className="button button-primary" disabled={aiBusy !== null || description.trim().length < 10} onClick={aiMap}>
                   {aiBusy === "map" ? "Drafting the map..." : "Draft my map"}
                 </button>
-                <button type="button" className={styles.linkButton} onClick={loadExample}>Or see a worked example</button>
+                <button type="button" className={styles.linkButton} onClick={loadExample}>See a worked example</button>
+                {showForm ? null : (
+                  <button type="button" className={styles.linkButton} onClick={() => setManual(true)}>Fill in the steps myself</button>
+                )}
               </div>
             </div>
 
+            {showForm ? (
+            <>
             <div className={styles.fields}>
               <label>
                 <span>What is the workflow?</span>
-                <input value={map.workflowName} maxLength={120} placeholder="Weekly client update" onChange={(event) => update({ workflowName: event.target.value })} />
+                <input value={map.workflowName} maxLength={120} placeholder="e.g. Weekly client update" onChange={(event) => update({ workflowName: event.target.value })} />
               </label>
               <label>
                 <span>What is it for?</span>
-                <input value={map.goal} maxLength={300} placeholder="Keep clients sure the project is on track" onChange={(event) => update({ goal: event.target.value })} />
+                <input value={map.goal} maxLength={300} placeholder="e.g. Keep clients sure the project is on track" onChange={(event) => update({ goal: event.target.value })} />
               </label>
             </div>
 
             <div>
-              <p className={styles.sectionLabel}>The steps, in order, the way they really happen. Last Tuesday counts more than the ideal version.</p>
+              <p className={styles.instruction}>List the steps in order, the way they really happen. Last Tuesday counts more than the ideal version.</p>
               <ol className={styles.steps}>
                 {steps.map((step, index) => (
                   <li key={step.id} className={styles.stepRow}>
@@ -289,11 +321,11 @@ export function WorkflowFixer() {
                     <div className={styles.stepFields}>
                       <label className={styles.stepText}>
                         <span className="sr-only">Step {index + 1}</span>
-                        <input value={step.text} maxLength={200} placeholder={index === 0 ? "What happens first?" : "Then what?"} onChange={(event) => updateStep(step.id, { text: event.target.value })} />
+                        <input value={step.text} maxLength={200} placeholder={index === 0 ? "What happens first? e.g. Pull numbers from the spreadsheets" : "Then what?"} onChange={(event) => updateStep(step.id, { text: event.target.value })} />
                       </label>
                       <label>
                         <span>Who</span>
-                        <input value={step.who} maxLength={80} placeholder="I" onChange={(event) => updateStep(step.id, { who: event.target.value })} />
+                        <input value={step.who} maxLength={80} placeholder="e.g. Me" onChange={(event) => updateStep(step.id, { who: event.target.value })} />
                       </label>
                       <label>
                         <span>How often</span>
@@ -303,7 +335,7 @@ export function WorkflowFixer() {
                       </label>
                       <label>
                         <span>Minutes each time</span>
-                        <input type="number" inputMode="numeric" min={0} max={600} value={step.minutes} onChange={(event) => updateStep(step.id, { minutes: Math.min(600, Math.max(0, Number(event.target.value) || 0)) })} />
+                        <input type="number" inputMode="numeric" min={0} max={600} placeholder="e.g. 20" value={step.minutes || ""} onChange={(event) => updateStep(step.id, { minutes: Math.min(600, Math.max(0, Number(event.target.value) || 0)) })} />
                       </label>
                     </div>
                     <div className={styles.stepTools}>
@@ -318,9 +350,11 @@ export function WorkflowFixer() {
                 Add a step
               </button>
             </div>
+            </>
+            ) : null}
 
             <footer className={styles.nav}>
-              <span className={styles.meter}>{filledSteps.length ? `${filledSteps.length} steps, about ${formatHours(totalHours(filledSteps))} a month` : "Add at least two steps"}</span>
+              <span className={styles.meter}>{meterText}</span>
               <button type="button" className="button button-primary" disabled={!canLeaveMap} onClick={() => go("friction")}>Next: find the friction</button>
             </footer>
           </div>
@@ -337,11 +371,16 @@ export function WorkflowFixer() {
                     <span>{formatHours(hoursPerMonth(step))} a month</span>
                   </div>
                   <div className={styles.chips} role="group" aria-label={`What slows down: ${step.text}`}>
-                    {SNAGS.map((snag) => (
+                    {SNAGS.filter((snag) => moreSnags.has(step.id) || COMMON_SNAGS.has(snag.id) || step.snags.includes(snag.id)).map((snag) => (
                       <button key={snag.id} type="button" aria-pressed={step.snags.includes(snag.id)} onClick={() => toggleSnag(step.id, snag.id)}>
                         {snag.label}
                       </button>
                     ))}
+                    {SNAGS.some((snag) => !COMMON_SNAGS.has(snag.id) && !step.snags.includes(snag.id)) ? (
+                      <button type="button" className={styles.moreChip} aria-expanded={moreSnags.has(step.id)} onClick={() => toggleMoreSnags(step.id)}>
+                        {moreSnags.has(step.id) ? "Fewer" : "More reasons"}
+                      </button>
+                    ) : null}
                   </div>
                 </li>
               ))}
@@ -375,7 +414,7 @@ export function WorkflowFixer() {
         {stage === "cause" ? (
           <div className={styles.stack}>
             <fieldset className={styles.focusPick}>
-              <legend className={styles.sectionLabel}>Which step do you want to fix first? The biggest one is picked for you.</legend>
+              <legend className={styles.instruction}>Which step do you want to fix first? The biggest one is picked for you.</legend>
               {ranked.map((step) => (
                 <label key={step.id} className={styles.radio}>
                   <input type="radio" name="focus-step" checked={focus?.id === step.id} onChange={() => update({ focusStepId: step.id })} />

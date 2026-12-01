@@ -70,7 +70,7 @@ export const MAX_STEPS = 15;
 export const MAX_WHYS = 5;
 
 export function newStep(text = "", id = makeId()): WorkflowStep {
-  return { id, text, who: "", frequency: "weekly", minutes: 15, snags: [] };
+  return { id, text, who: "", frequency: "weekly", minutes: 0, snags: [] };
 }
 
 export function makeId(): string {
@@ -207,7 +207,7 @@ export function problemStatement(map: WorkflowMap): string {
   const outcome = map.outcome.trim();
   const workflow = map.workflowName.trim();
 
-  let sentence = `${workflow ? `${workflow.replace(/[.:]+$/, "")}: ` : ""}${who} ${verb} about ${formatHours(hoursPerMonth(step))} a month on "${step.text.trim()}" (${freq}, about ${step.minutes} minutes each time)`;
+  let sentence = `${workflow ? `${workflow.replace(/[.:]+$/, "")}: ` : ""}${step.minutes ? `${who} ${verb} about ${formatHours(hoursPerMonth(step))} a month on "${step.text.trim()}" (${freq}, about ${step.minutes} minutes each time)` : `${who} ${verb} time ${freq} on "${step.text.trim()}"`}`;
   sentence += cause ? ` because ${lower(cause)}.` : ".";
   if (outcome) sentence += ` The goal: ${lower(outcome)}.`;
   return sentence;
@@ -241,7 +241,7 @@ export function firstPrompt(map: WorkflowMap): string {
     "Here is how it actually runs today:",
     before,
     "",
-    `The step that costs the most time is: "${step.text.trim()}". It happens ${FREQUENCIES.find((f) => f.id === step.frequency)?.label.toLowerCase()} and takes about ${step.minutes} minutes.`,
+    `The step that costs the most time is: "${step.text.trim()}". It happens ${FREQUENCIES.find((f) => f.id === step.frequency)?.label.toLowerCase()}${step.minutes ? ` and takes about ${step.minutes} minutes` : ""}.`,
     snagLabels(step).length ? `What makes it slow: ${snagLabels(step).join("; ")}.` : "",
     cause ? `The root cause, as best I can tell: ${cause.trim()}` : "",
     map.outcome.trim() ? `What good looks like: ${map.outcome.trim()}` : "",

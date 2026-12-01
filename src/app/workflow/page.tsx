@@ -19,7 +19,7 @@ export default function WorkflowFixerPage() {
       <section className="fit-test-page-hero shell">
         <div>
           <p className="fit-test-kicker">Workflow Fixer</p>
-          <h1>Fix the work before you add the AI</h1>
+          <h1>Find the slow step in your work</h1>
         </div>
         <div>
           <p>

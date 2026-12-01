@@ -38,16 +38,16 @@
 .stepNumber { width: 2rem; height: 2rem; display: grid; place-items: center; color: var(--brass-bright); border: 1px solid var(--line); font: .85rem var(--mono); }
 .stepFields { display: grid; grid-template-columns: minmax(5rem, 1fr) minmax(10.5rem, 1.3fr) minmax(6.5rem, .8fr); gap: .6rem; align-items: end; }
 .stepText { grid-column: 1 / -1; }
-.stepTools { display: grid; gap: .3rem; }
-.stepTools button { border: 1px solid var(--line-soft); background: transparent; color: var(--paper); font-size: .78rem; padding: .3rem .55rem; cursor: pointer; }
-.stepTools button:hover:not(:disabled) { color: var(--brass-bright); border-color: var(--line); }
-.stepTools button:disabled { opacity: .35; cursor: not-allowed; }
+.stepTools { display: flex; flex-direction: column; gap: .1rem; }
+.stepTools button { border: 0; background: transparent; color: var(--muted); font-size: .76rem; padding: .25rem .35rem; cursor: pointer; text-align: left; }
+.stepTools button:hover:not(:disabled) { color: var(--brass-bright); }
+.stepTools button:disabled { display: none; }
 
 .linkButton { border: 0; background: none; color: var(--brass-bright); padding: .3rem 0; cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: .25em; }
 .linkButton:disabled { opacity: .45; cursor: not-allowed; }
 
 .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); }
-.meter { color: var(--paper); font: .85rem var(--mono); }
+.meter { color: var(--paper); font-size: .92rem; }
 
 .frictionList { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .frictionList > li { padding: 1rem; border: 1px solid var(--line-soft); background: var(--ink-raised); }
@@ -93,8 +93,8 @@
 .nextGrid article a { margin-top: auto; align-self: flex-start; }
 
 .others ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
-.others li { display: grid; grid-template-columns: minmax(0, 1fr) 7rem 12rem; gap: .8rem; padding: .6rem 0; border-bottom: 1px solid var(--line-soft); color: var(--paper); font-size: .92rem; }
-.others li span:nth-child(2) { font: .8rem var(--mono); color: var(--brass-bright); }
+.others li { display: grid; grid-template-columns: minmax(0, 1fr) auto 11rem; gap: .8rem; padding: .6rem 0; border-bottom: 1px solid var(--line-soft); color: var(--paper); font-size: .92rem; }
+.others li span:nth-child(2) { white-space: nowrap; font: .8rem var(--mono); color: var(--brass-bright); }
 
 .privacy { grid-column: 2; color: var(--muted); font-size: .85rem; margin: 0; }
 
@@ -112,7 +112,7 @@
   .stepNumber { display: none; }
   .stepFields { grid-template-columns: 1fr 1fr; }
   .stepFields label:nth-child(2) { grid-column: 1 / -1; }
-  .stepTools { display: flex; }
+  .stepTools { display: flex; flex-direction: row; gap: .8rem; }
   .railButton strong { font-size: .8rem; }
   .ranking li { grid-template-columns: minmax(0, 1fr) 5.5rem; }
   .bar { display: none; }
@@ -120,3 +120,13 @@
   .others li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   .frictionHead { flex-direction: column; gap: .2rem; }
 }
+
+/* Plain-sentence instructions (sentences are never set in tracked capitals). */
+.instruction { color: var(--paper); font-size: 1rem; line-height: 1.5; max-width: 62ch; margin: 0 0 1rem; padding: 0; }
+legend.instruction { margin-bottom: .8rem; }
+
+.chips button.moreChip { border-style: dashed; background: transparent; color: var(--brass-bright); }
+.chips button.moreChip:hover { border-color: var(--brass); }
+
+/* Disabled buttons must look disabled; the site buttons stay full strength otherwise. */
+.panel :global(.button):disabled { opacity: .38; cursor: not-allowed; transform: none; }
